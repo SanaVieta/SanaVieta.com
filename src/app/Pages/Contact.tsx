@@ -1,35 +1,37 @@
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
-import { Button } from '../components/ui/button';
+'use client';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
-import { Input } from '../components/ui/input';
-import { Textarea } from '../components/ui/textarea';
-import { Label } from '../components/ui/label';
-import { useState } from 'react';
-import useNavigateToSection from '@/hooks/useNavigateToSection';
+// Restore with the contact form below:
+// import { Send } from 'lucide-react';
+// import { Button } from '../components/ui/button';
+// import { Input } from '../components/ui/input';
+// import { Textarea } from '../components/ui/textarea';
+// import { Label } from '../components/ui/label';
+// import { useState } from 'react';
 export default function Contact() {
-    useNavigateToSection()
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        phone: '',
-        subject: '',
-        message: '',
-    });
+    // Contact form state, restore with the form below:
+    // const [formData, setFormData] = useState({
+    //     name: '',
+    //     email: '',
+    //     phone: '',
+    //     subject: '',
+    //     message: '',
+    // });
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        // Form submission logic would go here
-        console.log('Form submitted:', formData);
-        alert('Thank you for contacting us! We will get back to you soon.');
-        setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
-    };
+    // const handleSubmit = (e: React.FormEvent) => {
+    //     e.preventDefault();
+    //     // Form submission logic would go here
+    //     console.log('Form submitted:', formData);
+    //     alert('Thank you for contacting us! We will get back to you soon.');
+    //     setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+    // };
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value,
-        });
-    };
+    // const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    //     setFormData({
+    //         ...formData,
+    //         [e.target.name]: e.target.value,
+    //     });
+    // };
 
     return (
         <>

@@ -1,3 +1,4 @@
+'use client';
 import {
     ShieldCheck,
     Leaf,
@@ -9,10 +10,8 @@ import {
 import { Card, CardContent } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
 import storyImage from "../../imports/Screenshot_2026-05-08_at_3.21.28_PM.png";
-import useNavigateToSection from "@/hooks/useNavigateToSection";
 
 export default function About() {
-    useNavigateToSection();
     const values = [
         {
             icon: Leaf,
@@ -126,7 +125,7 @@ export default function About() {
                         </div>
                         <div className="mt-8 flex justify-center">
                             <img
-                                src={storyImage}
+                                src={storyImage.src}
                                 alt="Our Story"
                                 className="max-w-sm w-full rounded-xl shadow-lg"
                             />

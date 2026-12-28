@@ -1,22 +1,15 @@
+'use client';
 import {Card, CardContent} from "@/app/components/ui/card";
 import {Button} from "@/app/components/ui/button";
-import { useNavigate } from "react-router";
+import { useRouter } from "next/navigation";
 
 export default function CTA(){
-    const navigate = useNavigate();
+    const router = useRouter();
     function onNavigateToContact(){
-        navigate('/contact');
-        window.scroll({
-            top: 0,
-            behavior: 'instant'
-        })
+        router.push('/contact');
     }
     function onNavigateToProduct(){
-       navigate('/product') 
-        window.scroll({
-            top: 0,
-            behavior: 'instant'
-        })
+        router.push('/product');
     }
     return (
 
