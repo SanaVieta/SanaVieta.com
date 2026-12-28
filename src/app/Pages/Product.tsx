@@ -413,9 +413,17 @@ export default function Product() {
                         <div className="space-y-4">
                             <Button
                                 size="lg"
-                                onClick={() => {
-                                    setRedirecting(true) 
-                                    redirectToCheckout()
+                                onClick={async () => {
+                                    if (!selectedPackage) return;
+                                    setRedirecting(true);
+                                    try {
+                                        // The purchase type may have changed since the package was picked.
+                                        await handleAddToCart(selectedPackage);
+                                        redirectToCheckout();
+                                    } catch (error) {
+                                        setRedirecting(false);
+                                        throw error;
+                                    }
                                 }}
                                 disabled={isSoldOut || !selectedPackage}
                                 className="w-full bg-[#4CAF50] hover:bg-[#2E7D32] text-white h-14 text-lg"
