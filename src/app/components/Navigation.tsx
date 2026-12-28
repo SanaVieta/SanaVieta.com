@@ -1,10 +1,11 @@
+'use client';
 import { useState } from "react";
 import { Button } from "./ui/button";
-import { useNavigate } from 'react-router'
-type NavigationProps ={
-    scrollToSection: (id: string) => void
-    handleCheckout: () => void
-    logoFull: string
+import { usePathname, useRouter } from 'next/navigation';
+import logoFull from '@/imports/SanaV_Logo_-_BG_removed.png';
+
+function scrollToSection(id: string) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 const routes = [
@@ -14,22 +15,22 @@ const routes = [
     { label: 'Contact', path: '/contact' },
 ];
 
-export default function Navigation({ scrollToSection, logoFull }: NavigationProps ){
-    const navigate = useNavigate();
+export default function Navigation(){
+    const router = useRouter();
+    const pathname = usePathname();
     const [menuOpen, setMenuOpen] = useState(false);
 
     function navigateTo(path: string) {
-        navigate(path);
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        router.push(path);
         setMenuOpen(false);
     }
     function handleNavClick(section: string){
         setMenuOpen(false);
-        if(window.location.pathname === '/'){
+        if(pathname === '/'){
             scrollToSection(section);
         }
         else{
-            navigate('/')
+            router.push('/')
             setTimeout(() => {
                 scrollToSection(section);
             }, 100)
@@ -41,7 +42,7 @@ export default function Navigation({ scrollToSection, logoFull }: NavigationProp
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
                     <button  className="flex items-center" onClick={() => navigateTo('/')}>
-                        <img src={logoFull} alt="SanaVieta" className="h-14 w-auto" />
+                        <img src={logoFull.src} alt="SanaVieta" className="h-14 w-auto" />
                     </button>
                     <div className="hidden md:flex items-center gap-8">
                         {routes.map(({ label, path }) => (

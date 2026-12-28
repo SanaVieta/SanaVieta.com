@@ -1,14 +1,14 @@
+'use client';
 import { ShieldCheck, Star, StarHalf, Check, Package, Truck, RefreshCw, ChevronDown, Play } from 'lucide-react';
 import { Button } from '@/app/components/ui/button';
 import { Card, CardContent } from '@/app/components/ui/card';
 import { Badge } from '@/app/components/ui/badge';
 import { useState, useEffect, useRef } from 'react';
-import productImage from '@/imports/Revitalize_your_flow_CTA.png';
-import circulationBanner from '@/imports/SanaVieta_Circulation_Banner.png';
+import revitalizeBanner from '@/imports/Revitalize_Your_Flow.jpg';
+import expectBanner from '@/imports/What_To_Expect.jpg';
+import whoForBanner from '@/imports/Who_SanaLymph_Is_For.jpg';
+import supplementFacts from '@/imports/Supplement_Facts.png';
 import trustedBanner from '@/imports/Trusted_by_1000s_updated.png';
-import infoBanner from '@/imports/SanaLymph_Info_Banner.png';
-import ingredientsShowcase from '@/imports/SanaLymph_Ingredients_Showcase.png';
-import ingredientsList from '@/imports/Ingredients_-1.png';
 import margaretReview from '@/imports/Screenshot_2026-05-07_at_7.21.56_PM.png';
 import robertReview from '@/imports/Screenshot_2026-05-07_at_7.30.07_PM.png';
 import {
@@ -21,36 +21,29 @@ import {
 import { useCartContext } from '@/hooks/useCartContext';
 import { useProductContext } from '@/hooks/useProductContext';
 import type { ProductPackage } from '@/types/ProductPackage';
-import useNavigateToSection from '@/hooks/useNavigateToSection';
 import Spinner from '../components/Spinner';
 
 export default function Product() {
-    useNavigateToSection();
     const productMedia = [
         {
             type: 'image' as const,
-            src: productImage,
+            src: revitalizeBanner.src,
             alt: 'Revitalize Your Flow - SanaLymph',
         },
         {
             type: 'image' as const,
-            src: circulationBanner,
-            alt: 'SanaVieta Circulation Support Benefits',
+            src: expectBanner.src,
+            alt: 'What to Expect with SanaLymph',
         },
         {
             type: 'image' as const,
-            src: infoBanner,
-            alt: 'SanaLymph Product Information',
+            src: whoForBanner.src,
+            alt: 'Who SanaLymph Is For',
         },
         {
             type: 'image' as const,
-            src: ingredientsShowcase,
-            alt: 'SanaLymph Premium Ingredients Showcase',
-        },
-        {
-            type: 'image' as const,
-            src: ingredientsList,
-            alt: 'SanaLymph Ingredients List',
+            src: supplementFacts.src,
+            alt: 'SanaLymph Supplement Facts',
         },
         {
             type: 'video' as const,
@@ -506,7 +499,7 @@ export default function Product() {
             <section className="py-12 bg-white">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                     <img
-                        src={trustedBanner}
+                        src={trustedBanner.src}
                         alt="Trusted by thousands of customers"
                         className="w-full rounded-xl shadow-md"
                     />
@@ -542,7 +535,7 @@ export default function Product() {
                                 <p className="text-sm text-[#3E5A3E] mb-4 leading-relaxed">
                                     "After just 3 weeks, I noticed a significant improvement in my leg comfort. The swelling has reduced dramatically and I can finally enjoy my daily walks again. This product has truly changed my life!"
                                 </p>
-                                <img src={margaretReview} alt="Customer review photo" className="w-full max-h-64 object-contain rounded-lg mb-4" />
+                                <img src={margaretReview.src} alt="Customer review photo" className="w-full max-h-64 object-contain rounded-lg mb-4" />
                                 <p className="text-sm font-medium text-[#2E7D32]">- Margaret S.</p>
                                 <p className="text-xs text-[#6B7D6B]">Verified Purchase • February 12, 2025</p>
                             </CardContent>
@@ -560,7 +553,7 @@ export default function Product() {
                                 <p className="text-sm text-[#3E5A3E] mb-4 leading-relaxed">
                                     "I've tried so many products over the years, but SanaLymph is the only one that actually works. My ankles feel so much better and I have more energy throughout the day. Highly recommend!"
                                 </p>
-                                <img src={robertReview} alt="Customer review photo" className="w-full max-h-64 object-contain rounded-lg mb-4" />
+                                <img src={robertReview.src} alt="Customer review photo" className="w-full max-h-64 object-contain rounded-lg mb-4" />
                                 <p className="text-sm font-medium text-[#2E7D32]">- Robert T.</p>
                                 <p className="text-xs text-[#6B7D6B]">Verified Purchase • March 28, 2025</p>
                             </CardContent>

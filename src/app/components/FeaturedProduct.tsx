@@ -1,3 +1,4 @@
+'use client';
 import {Badge} from "@/app/components/ui/badge";
 import {Check, ShieldCheck, Truck} from "lucide-react";
 import {Button} from "@/app/components/ui/button";
@@ -14,11 +15,11 @@ import {
 } from "@/app/components/ui/select";
 import {useState} from "react";
 import Spinner from "./Spinner";
+import bottleImage from "@/imports/SanaLymph_Bottle.jpg";
 
 export default function FeaturedProduct() {
     const [redirecting, setRedirecting] = useState<boolean>(false);
     const {
-        image,
         productTitle,
         unitPrice,
         productId,
@@ -29,7 +30,7 @@ export default function FeaturedProduct() {
         releaseDate
     } = useProductContext();
     const { cart, redirectToCheckout, addToCart, addCartNote } = useCartContext();
-    const productQuantity = cart?.lines.edges[0]?.node.quantity ?? 1;
+    const productQuantity = cart?.lines.nodes[0]?.quantity ?? 1;
     const [isCalculating, setIsCalculating] = useState<boolean>(false);
 
     const rawPrice = cart
@@ -61,7 +62,7 @@ export default function FeaturedProduct() {
                 <div className="grid lg:grid-cols-2 gap-12 items-center">
                     <div className="order-2 lg:order-1">
                         <img
-                            src={image ?? undefined}
+                            src={bottleImage.src}
                             alt="SanaLymph - Lymphatic System & Vascular Support"
                             className="rounded-2xl shadow-2xl w-full"
                         />

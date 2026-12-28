@@ -1,7 +1,8 @@
+'use client';
 import {Badge} from "@/app/components/ui/badge";
 import {Button} from "@/app/components/ui/button";
 import {ShieldCheck} from "lucide-react";
-import heroImage from "@/imports/SanaLymph_Ingredients_Showcase-1.png";
+import heroImage from "@/imports/SanaLymph_Hero.jpg";
 
 export default function Hero(){
     function scrollToSection(id: string){
@@ -58,7 +59,7 @@ export default function Hero(){
                <div className="relative">
                    <div className="absolute inset-0 bg-gradient-to-br from-[#E8F5E9] to-transparent rounded-3xl -rotate-3"></div>
                    <img
-                       src={heroImage}
+                       src={heroImage.src}
                        alt="SanaVieta Lymphatic Support Supplements"
                        className="relative rounded-2xl shadow-2xl w-full"
                    />
