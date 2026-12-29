@@ -27,23 +27,26 @@ export const ProductContext = createContext<IProductContext>({
   releaseDate: null,
 });
 
+// subscribePct picks the Shopify selling plan with that discount; the plan is the only discount.
 const PACKAGE_TIERS = [
-  { id: '1-bottle' as const, name: 'Starter', bottles: 1, savings: 0, badge: 'Trial Size', frequency: 'every 30 days' },
-  { id: '3-bottle' as const, name: 'Most Popular', bottles: 3, savings: 15, badge: 'Best Value', frequency: 'every 3 months', popular: true },
-  { id: '6-bottle' as const, name: 'Best Deal', bottles: 6, savings: 25, badge: 'Maximum Savings', frequency: 'every 6 months' },
-  { id: '12-bottle' as const, name: 'Ultimate Value', bottles: 12, savings: 33, badge: 'Best Price', frequency: 'every 12 months', ultimate: true },
+  { id: '1-bottle' as const, name: 'Starter', bottles: 1, subscribePct: 15, savings: 0, badge: 'Trial Size', frequency: 'every 30 days' },
+  { id: '3-bottle' as const, name: 'Most Popular', bottles: 3, subscribePct: 23, savings: 15, badge: 'Best Value', frequency: 'every 3 months', popular: true },
+  { id: '6-bottle' as const, name: 'Best Deal', bottles: 6, subscribePct: 32, savings: 25, badge: 'Maximum Savings', frequency: 'every 6 months' },
+  { id: '12-bottle' as const, name: 'Ultimate Value', bottles: 12, subscribePct: 41, savings: 33, badge: 'Best Price', frequency: 'every 12 months', ultimate: true },
 ] as const;
 
 function buildPackages(
   unitPrice: number,
   quantityAvailable: number,
-  sellingPlan: ProductData['sellingPlan'],
+  sellingPlans: ProductData['sellingPlans'],
 ): ProductPackage[] {
-  const subscribeDiscountPct = sellingPlan?.discountPct ?? 0;
   return PACKAGE_TIERS.filter((tier) => quantityAvailable >= tier.bottles).map((tier) => {
+    const plan = sellingPlans.find((p) => p.discountPct === tier.subscribePct);
     const pricePerBottle = Math.round(unitPrice * (1 - tier.savings / 100) * 100) / 100;
-    const subscribePricePerBottle =
-      Math.round(pricePerBottle * (1 - subscribeDiscountPct / 100) * 100) / 100;
+    // Subscriptions discount the list price; one-time tier savings don't apply to them.
+    const subscribePricePerBottle = plan
+      ? Math.round(unitPrice * (1 - plan.discountPct / 100) * 100) / 100
+      : pricePerBottle;
     return {
       ...tier,
       price: Math.round(pricePerBottle * tier.bottles * 100) / 100,
@@ -51,7 +54,7 @@ function buildPackages(
       pricePerBottle,
       subscribePricePerBottle,
       subscribeSavings: Math.round(100 - (subscribePricePerBottle / unitPrice) * 100),
-      sellingPlanId: sellingPlan?.id ?? null,
+      sellingPlanId: plan?.id ?? null,
     };
   });
 }
@@ -64,7 +67,7 @@ type ProductProviderProps = {
 export default function ProductProvider({ product, children }: ProductProviderProps) {
   const value = useMemo(
     () => ({
-      packages: buildPackages(product.unitPrice ?? 0, product.quantityAvailable ?? 0, product.sellingPlan),
+      packages: buildPackages(product.unitPrice ?? 0, product.quantityAvailable ?? 0, product.sellingPlans),
       productId: product.productId,
       image: product.image,
       productTitle: product.productTitle,

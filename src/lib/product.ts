@@ -48,7 +48,7 @@ export type ProductData = {
   availableForSale: boolean;
   isPreOrder: boolean;
   releaseDate: string | null;
-  sellingPlan: { id: string; discountPct: number } | null;
+  sellingPlans: { id: string; discountPct: number }[];
 };
 
 export async function getProductData(): Promise<ProductData> {
@@ -56,11 +56,6 @@ export async function getProductData(): Promise<ProductData> {
   const { data } = await storefront.graphql(SANA_LYMPH_QUERY);
   const node = data?.products.nodes[0];
   const variant = node?.variants.nodes[0];
-  const plan = node?.sellingPlanGroups.nodes[0]?.sellingPlans.nodes[0];
-  const adjustment = plan?.priceAdjustments[0]?.adjustmentValue;
-  const discountPct =
-    adjustment && 'adjustmentPercentage' in adjustment ? adjustment.adjustmentPercentage : undefined;
-
   return {
     productId: variant?.id ?? null,
     productTitle: node?.title ?? null,
@@ -70,6 +65,13 @@ export async function getProductData(): Promise<ProductData> {
     availableForSale: variant?.availableForSale ?? false,
     isPreOrder: node?.preorder?.value === 'true',
     releaseDate: node?.releaseDate?.value ?? null,
-    sellingPlan: plan && discountPct !== undefined ? { id: plan.id, discountPct } : null,
+    sellingPlans: (node?.sellingPlanGroups.nodes ?? []).flatMap((group) =>
+      group.sellingPlans.nodes.flatMap((plan) => {
+        const value = plan.priceAdjustments[0]?.adjustmentValue;
+        return value && 'adjustmentPercentage' in value
+          ? [{ id: plan.id, discountPct: value.adjustmentPercentage }]
+          : [];
+      }),
+    ),
   };
 }

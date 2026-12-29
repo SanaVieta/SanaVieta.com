@@ -16,6 +16,7 @@ import {
 import {useState} from "react";
 import Spinner from "./Spinner";
 import bottleImage from "@/imports/SanaLymph_Bottle.jpg";
+import shopApp from '@/imports/Shop App.svg'
 
 export default function FeaturedProduct() {
     const [redirecting, setRedirecting] = useState<boolean>(false);
@@ -141,12 +142,14 @@ export default function FeaturedProduct() {
                                     setRedirecting(true) 
                                     redirectToCheckout()
                                 }}
-                                className="bg-[#4CAF50] hover:bg-[#2E7D32] text-white w-full sm:w-auto px-8 h-12"
+                                className="bg-[#5433EB] hover:bg-[#472BC8] text-white w-full sm:w-auto px-8 h-12"
                             >
+
                                 <div className="flex items-center gap-2 ">
                                     {redirecting &&<Spinner theme="light" />}
                                     <span>{isPreOrder ? 'Preorder' : 'Buy Now'}</span>
                                 </div>
+                                <img src={shopApp.src} alt="Shop App" className="w-14 h-14" />
                             </Button>
                             
                         </div>

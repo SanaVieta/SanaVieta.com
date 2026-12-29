@@ -38,14 +38,12 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     async (merchandiseId: string, quantity: number, sellingPlanId?: string) => {
       await readyPromise;
       const { updateCart } = cartActions();
-      const [first, ...rest] = dataRef.current.lines.nodes;
-      // Each update/removal is its own call; Standard Actions only batch additions.
-      for (const line of rest) {
+      // Remove, then add: updating a line in place keeps its old selling plan when the new
+      // purchase is one-time. Each removal is its own call; Standard Actions only batch additions.
+      for (const line of dataRef.current.lines.nodes) {
         await updateCart({ lines: [{ id: line.id, quantity: 0 }] });
       }
-      // With an existing line this swaps it in place; otherwise it adds (and creates the cart).
-      const line = { merchandiseId, quantity, sellingPlanId };
-      await updateCart({ lines: [first ? { ...line, id: first.id } : line] });
+      await updateCart({ lines: [{ merchandiseId, quantity, sellingPlanId }] });
     },
     [readyPromise],
   );
