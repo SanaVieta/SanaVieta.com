@@ -141,7 +141,7 @@ export default function FeaturedProduct() {
                                     setRedirecting(true) 
                                     redirectToCheckout()
                                 }}
-                                className="bg-[#4CAF50] hover:bg-[#2E7D32] text-white w-full sm:w-auto px-8 h-12"
+                                className="bg-[#5433EB] hover:bg-[#472BC8] text-white w-full sm:w-auto px-8 h-12"
                             >
                                 <div className="flex items-center gap-2 ">
                                     {redirecting &&<Spinner theme="light" />}
