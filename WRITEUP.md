@@ -1,15 +1,14 @@
-# Add before-and-after images to two product reviews
+# Add carousel image modal and AI content notice
 
 ## Changes
-- "Finally Found Relief": replaced the review photo with a before-and-after image.
-- "Noticeable Difference": added a before-and-after image.
-- Both are captioned "Illustrative image".
+- Product carousel: clicking an image opens it over a dimmed background. Clicking the background
+  or pressing Escape closes it. Uses the existing dialog component.
+- Footer: added "Some content on this website was generated using AI."
 
 ## Verification
-- Type check passes.
-- Checked both cards in the browser.
+- Type check and Vitest (3 tests) pass.
+- In the browser: the first image opened, Escape and a background click closed it, and the
+  footer notice showed.
 
-## To confirm
-- The images sit on cards marked "Verified Purchase". Confirm they are cleared to publish there,
-  and that the health effect they show is one the business can substantiate.
-- The old "Finally Found Relief" photo is no longer referenced; the file is still in `src/imports`.
+## Note
+- The modal has no visible close button, by request.
