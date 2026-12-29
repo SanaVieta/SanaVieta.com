@@ -22,7 +22,7 @@ import { useCartContext } from '@/hooks/useCartContext';
 import { useProductContext } from '@/hooks/useProductContext';
 import type { ProductPackage } from '@/types/ProductPackage';
 import Spinner from '../components/Spinner';
-
+import shopApp from '@/imports/Shop App.svg'
 export default function Product() {
     const productMedia = [
         {
@@ -426,9 +426,10 @@ export default function Product() {
                                     }
                                 }}
                                 disabled={isSoldOut || !selectedPackage}
-                                className="w-full bg-[#4CAF50] hover:bg-[#2E7D32] text-white h-14 text-lg"
+                                className="w-full bg-[#5433EB] hover:bg-[#472BC8] text-white h-14 text-lg"
                             >
                                 <div className='flex items-center gap-2'>
+                                    <img src={shopApp.src} alt="Shop App" className="w-14 h-14" />
                                     {redirecting ? (
                                         <>
                                             <Spinner theme='light' />
