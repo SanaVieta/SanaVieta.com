@@ -11,10 +11,10 @@ import { getStorefrontClient } from '@/lib/storefront';
 import '@/styles/index.css';
 
 const description =
-  'SanaLymph™ by SanaVieta – a premium natural supplement combining micronized Diosmin, Bromelain, Horse Chestnut, and Gotu Kola for lymphatic drainage, circulation support, and leg comfort. 180-day money-back guarantee. Free shipping.';
+  'SanaLymph™ by SanaVieta – a premium natural supplement combining Diosmin, Bromelain, Horse Chestnut, and Gotu Kola for lymphatic drainage, circulation support, and leg comfort. 180-day money-back guarantee. Free shipping.';
 const socialTitle = 'SanaLymph™ – Lymphatic & Vascular Support | SanaVieta';
 const socialDescription =
-  'Premium lymphatic and vascular support formula with micronized Diosmin, enteric-coated Bromelain, and traditional botanicals. 180-day guarantee. Free shipping.';
+  'Premium lymphatic and vascular support formula with Diosmin, Bromelain, and traditional botanicals. 180-day guarantee. Free shipping.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://sanavieta.com'),

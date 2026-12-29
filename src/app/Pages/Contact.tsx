@@ -76,7 +76,7 @@ export default function Contact() {
                                             </div>
                                             <div>
                                                 <h3 className="font-semibold text-[#1B5E20] mb-1">Phone</h3>
-                                                <p className="text-[#3E5A3E]">1-800-SANAVIETA</p>
+                                                <p className="text-[#3E5A3E]">754-231-0211</p>
                                                 <p className="text-sm text-[#6B7D6B] mt-1">Mon-Fri, 9 AM - 6 PM EST</p>
                                             </div>
                                         </div>
@@ -107,9 +107,9 @@ export default function Contact() {
                                             <div>
                                                 <h3 className="font-semibold text-[#1B5E20] mb-1">Address</h3>
                                                 <p className="text-[#3E5A3E]">
-                                                    SanaVieta Wellness<br />
-                                                    123 Natural Way<br />
-                                                    Wellness City, WC 12345<br />
+                                                    Homeocare Labs<br />
+                                                    7 Odell Plaza, Suite 146<br />
+                                                    Yonkers, NY 10701<br />
                                                     United States
                                                 </p>
                                             </div>

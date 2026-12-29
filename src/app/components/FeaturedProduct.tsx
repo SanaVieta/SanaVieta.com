@@ -79,18 +79,18 @@ export default function FeaturedProduct() {
                             Lymphatic System & Vascular Support
                         </p>
                         <p className="text-[#3E5A3E] leading-relaxed">
-                            Our flagship formula combines micronized Diosmin, enteric-coated Bromelain, Horse Chestnut &
+                            Our flagship formula combines Diosmin, Bromelain, Horse Chestnut &
                             Butcher's Broom, Gotu Kola, and Selenium for superior bioavailability and targeted relief.
                         </p>
 
                         <div className="space-y-3">
                             <div className="flex items-start gap-3">
                                 <Check className="w-5 h-5 text-[#4CAF50] mt-0.5 flex-shrink-0" />
-                                <p className="text-[#3E5A3E]"><span className="font-semibold">Micronized Diosmin 600mg</span> - Enhanced absorption</p>
+                                <p className="text-[#3E5A3E]"><span className="font-semibold">Diosmin 600mg</span> - Enhanced absorption</p>
                             </div>
                             <div className="flex items-start gap-3">
                                 <Check className="w-5 h-5 text-[#4CAF50] mt-0.5 flex-shrink-0" />
-                                <p className="text-[#3E5A3E]"><span className="font-semibold">Enteric-Coated Bromelain 150mg</span> - Optimizes Bioavailability</p>
+                                <p className="text-[#3E5A3E]"><span className="font-semibold">Bromelain 150mg</span> - Optimizes Bioavailability</p>
                             </div>
                             <div className="flex items-start gap-3">
                                 <Check className="w-5 h-5 text-[#4CAF50] mt-0.5 flex-shrink-0" />
