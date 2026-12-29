@@ -20,6 +20,7 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from '@/app/components/ui/carousel';
+import { Dialog, DialogContent, DialogTitle } from '@/app/components/ui/dialog';
 import { useCartContext } from '@/hooks/useCartContext';
 import { useProductContext } from '@/hooks/useProductContext';
 import type { ProductPackage } from '@/types/ProductPackage';
@@ -117,6 +118,7 @@ export default function Product() {
     const [openFaq, setOpenFaq] = useState<number | null>(null);
     const [carouselApi, setCarouselApi] = useState<any>(null);
     const [currentSlide, setCurrentSlide] = useState(0);
+    const [enlarged, setEnlarged] = useState<(typeof productMedia)[number] | null>(null);
     const initializedFromCart = useRef(false);
     const { packages, productId, availableForSale, quantityAvailable, isPreOrder, releaseDate } = useProductContext();
     const { cart, redirectToCheckout, addToCart, addCartNote } = useCartContext();
@@ -172,11 +174,17 @@ export default function Product() {
                                 <CarouselContent>
                                     {productMedia.map((media, index) => (
                                         <CarouselItem className="w-full" key={index}>
-                                            <img
-                                                src={media.src}
-                                                alt={media.alt}
-                                                className="w-full rounded-lg object-contain h-[300px] sm:h-[500px] lg:h-[600px]"
-                                            />
+                                            <button
+                                                type="button"
+                                                onClick={() => setEnlarged(media)}
+                                                className="block w-full cursor-zoom-in"
+                                            >
+                                                <img
+                                                    src={media.src}
+                                                    alt={media.alt}
+                                                    className="w-full rounded-lg object-contain h-[300px] sm:h-[500px] lg:h-[600px]"
+                                                />
+                                            </button>
                                         </CarouselItem>
                                     ))}
                                 </CarouselContent>
@@ -187,6 +195,19 @@ export default function Product() {
                                     </>
                                 )}
                             </Carousel>
+
+                            <Dialog open={enlarged !== null} onOpenChange={(open) => !open && setEnlarged(null)}>
+                                {enlarged && (
+                                    <DialogContent aria-describedby={undefined} className="w-max max-w-none sm:max-w-none border-0 bg-transparent p-0 shadow-none outline-none [&>button]:hidden">
+                                        <DialogTitle className="sr-only">{enlarged.alt}</DialogTitle>
+                                        <img
+                                            src={enlarged.src}
+                                            alt={enlarged.alt}
+                                            className="max-w-[92vw] max-h-[90vh] rounded-lg"
+                                        />
+                                    </DialogContent>
+                                )}
+                            </Dialog>
 
                             {/* Thumbnail Navigation */}
                             {productMedia.length > 1 && (

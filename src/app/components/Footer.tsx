@@ -46,6 +46,9 @@ export default function Footer(){
                         © 2026 SanaVieta. All rights reserved. These statements have not been evaluated by the FDA.
                         This product is not intended to diagnose, treat, cure, or prevent any disease.
                     </p>
+                    <p className="text-sm text-[#E8F5E9] mt-2">
+                        Some content on this website was generated using AI.
+                    </p>
                 </div>
             </div>
         </footer>
