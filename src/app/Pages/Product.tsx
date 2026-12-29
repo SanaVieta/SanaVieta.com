@@ -11,7 +11,8 @@ import supplementFacts from '@/imports/Supplement_Facts.png';
 import processGraphic from '@/imports/Our_Process.jpg';
 import trustedBanner from '@/imports/Trusted_by_1000s_updated.png';
 import margaretReview from '@/imports/Screenshot_2026-05-07_at_7.21.56_PM.png';
-import robertReview from '@/imports/Screenshot_2026-05-07_at_7.30.07_PM.png';
+import reliefBeforeAfter from '@/imports/Before_After_Relief.jpg';
+import differenceBeforeAfter from '@/imports/Before_After_Difference.jpg';
 import {
     Carousel,
     CarouselContent,
@@ -540,7 +541,10 @@ export default function Product() {
                                 <p className="text-sm text-[#3E5A3E] mb-4 leading-relaxed">
                                     "I've tried so many products over the years, but SanaLymph is the only one that actually works. My ankles feel so much better and I have more energy throughout the day. Highly recommend!"
                                 </p>
-                                <img src={robertReview.src} alt="Customer review photo" className="w-full max-h-64 object-contain rounded-lg mb-4" />
+                                <figure className="mb-4">
+                                    <img src={reliefBeforeAfter.src} alt="Illustration of swollen ankles before and reduced swelling after" className="w-full max-h-64 object-contain rounded-lg" />
+                                    <figcaption className="text-xs text-[#6B7D6B] text-center mt-1">Illustrative image</figcaption>
+                                </figure>
                                 <p className="text-sm font-medium text-[#2E7D32]">- Robert T.</p>
                                 <p className="text-xs text-[#6B7D6B]">Verified Purchase • March 28, 2025</p>
                             </CardContent>
@@ -592,6 +596,10 @@ export default function Product() {
                                 <p className="text-sm text-[#3E5A3E] mb-4 leading-relaxed">
                                     "Within the first month, I noticed my legs felt lighter and less heavy at the end of the day. The natural ingredients give me peace of mind. This is now part of my daily routine!"
                                 </p>
+                                <figure className="mb-4">
+                                    <img src={differenceBeforeAfter.src} alt="Illustration of visible leg veins before and relaxed, comfortable legs after" className="w-full max-h-64 object-contain rounded-lg" />
+                                    <figcaption className="text-xs text-[#6B7D6B] text-center mt-1">Illustrative image</figcaption>
+                                </figure>
                                 <p className="text-sm font-medium text-[#2E7D32]">- Patricia W.</p>
                                 <p className="text-xs text-[#6B7D6B]">Verified Purchase • December 9, 2025</p>
                             </CardContent>
