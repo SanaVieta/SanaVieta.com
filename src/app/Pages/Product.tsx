@@ -1,5 +1,5 @@
 'use client';
-import { ShieldCheck, Star, StarHalf, Check, Package, Truck, RefreshCw, ChevronDown, Play } from 'lucide-react';
+import { ShieldCheck, Star, StarHalf, Check, Package, Truck, RefreshCw, ChevronDown } from 'lucide-react';
 import { Button } from '@/app/components/ui/button';
 import { Card, CardContent } from '@/app/components/ui/card';
 import { Badge } from '@/app/components/ui/badge';
@@ -8,6 +8,7 @@ import revitalizeBanner from '@/imports/Revitalize_Your_Flow.jpg';
 import expectBanner from '@/imports/What_To_Expect.jpg';
 import whoForBanner from '@/imports/Who_SanaLymph_Is_For.jpg';
 import supplementFacts from '@/imports/Supplement_Facts.png';
+import processGraphic from '@/imports/Our_Process.jpg';
 import trustedBanner from '@/imports/Trusted_by_1000s_updated.png';
 import margaretReview from '@/imports/Screenshot_2026-05-07_at_7.21.56_PM.png';
 import robertReview from '@/imports/Screenshot_2026-05-07_at_7.30.07_PM.png';
@@ -26,29 +27,24 @@ import shopApp from '@/imports/Shop App.svg'
 export default function Product() {
     const productMedia = [
         {
-            type: 'image' as const,
             src: revitalizeBanner.src,
             alt: 'Revitalize Your Flow - SanaLymph',
         },
         {
-            type: 'image' as const,
             src: expectBanner.src,
             alt: 'What to Expect with SanaLymph',
         },
         {
-            type: 'image' as const,
             src: whoForBanner.src,
             alt: 'Who SanaLymph Is For',
         },
         {
-            type: 'image' as const,
             src: supplementFacts.src,
             alt: 'SanaLymph Supplement Facts',
         },
         {
-            type: 'video' as const,
-            src: 'https://drive.google.com/file/d/1ix9KpMxrsuGk0ZjPaouCfddXQZS3WLK8/view?usp=sharing',
-            alt: 'Meet SanaLymph - Product Video',
+            src: processGraphic.src,
+            alt: 'How SanaLymph is made: formula creation, ingredient testing, sourcing ingredients and certified manufacturing',
         },
     ];
     const benefits = [
@@ -62,14 +58,14 @@ export default function Product() {
 
     const ingredients = [
         {
-            name: 'Micronized Diosmin',
+            name: 'Diosmin',
             amount: '600mg',
             description: 'A high-absorption flavonoid that supports healthy vein tonicity and maintains normal capillary permeability to promote leg comfort and reduce seasonal or activity-related swelling',
         },
         {
-            name: 'Enteric-Coated Bromelain',
+            name: 'Bromelain',
             amount: '150mg',
-            description: 'Acid-resistant for systemic delivery; promotes a healthy inflammatory response and helps the body naturally manage fluid balance and protein breakdown',
+            description: 'Promotes a healthy inflammatory response and helps the body naturally manage fluid balance and protein breakdown',
         },
         {
             name: 'Horse Chestnut & Butcher\'s Broom',
@@ -175,23 +171,11 @@ export default function Product() {
                                 <CarouselContent>
                                     {productMedia.map((media, index) => (
                                         <CarouselItem className="w-full" key={index}>
-                                            {media.type === 'image' ? (
-                                                <img
-                                                    src={media.src}
-                                                    alt={media.alt}
-                                                    className="w-full rounded-lg object-contain h-[300px] sm:h-[500px] lg:h-[600px]"
-                                                />
-                                            ) : (
-                                                <div className="relative w-full rounded-lg overflow-hidden bg-black flex items-center justify-center h-[300px] sm:h-[500px] lg:h-[600px]">
-                                                    <iframe
-                                                        title='Video Player'
-                                                        src={media.src.replace('/view?usp=sharing', '/preview')}
-                                                        className="w-full h-full"
-                                                        allow="autoplay"
-                                                        allowFullScreen
-                                                    />
-                                                </div>
-                                            )}
+                                            <img
+                                                src={media.src}
+                                                alt={media.alt}
+                                                className="w-full rounded-lg object-contain h-[300px] sm:h-[500px] lg:h-[600px]"
+                                            />
                                         </CarouselItem>
                                     ))}
                                 </CarouselContent>
@@ -216,17 +200,11 @@ export default function Product() {
                                                     : 'border-[#D7E5D7] hover:border-[#4CAF50]'
                                             }`}
                                         >
-                                            {media.type === 'image' ? (
-                                                <img
-                                                    src={media.src}
-                                                    alt={`Thumbnail ${index + 1}`}
-                                                    className="w-full h-full object-cover"
-                                                />
-                                            ) : (
-                                                <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                                                    <Play className="w-6 h-6 text-[#4CAF50]" />
-                                                </div>
-                                            )}
+                                            <img
+                                                src={media.src}
+                                                alt={`Thumbnail ${index + 1}`}
+                                                className="w-full h-full object-cover"
+                                            />
                                         </button>
                                     ))}
                                 </div>
@@ -260,7 +238,7 @@ export default function Product() {
 
                         <div className="bg-[#E8F5E9] rounded-xl p-4 sm:p-6 border border-[#C8E6C9]">
                             <p className="text-[#1B5E20] leading-relaxed">
-                                Premium formula combining micronized Diosmin, enteric-coated Bromelain, and traditional botanicals
+                                Premium formula combining Diosmin, Bromelain, and traditional botanicals
                                 for comprehensive lymphatic and vascular support. Designed for superior bioavailability and targeted relief.
                             </p>
                         </div>
