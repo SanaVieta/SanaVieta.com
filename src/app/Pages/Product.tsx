@@ -123,7 +123,7 @@ export default function Product() {
     const { packages, productId, availableForSale, quantityAvailable, isPreOrder, releaseDate } = useProductContext();
     const { cart, redirectToCheckout, addToCart, addCartNote } = useCartContext();
     const [redirecting, setRedirecting] = useState<boolean>(false)
-    const lowQuantity = quantityAvailable && (quantityAvailable <= 10 && quantityAvailable >= 0);
+    const lowQuantity = !!quantityAvailable && quantityAvailable > 0 && quantityAvailable <= 10;
 
     const isSoldOut = !availableForSale;
     useEffect(() => {

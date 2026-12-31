@@ -31,3 +31,7 @@
 - **Check displayed prices against `cart.cost.totalAmount`**, not against app math.
 - **Toggling One-Time / Subscribe didn't touch the cart**, so the checkout button could show one
   price and charge another. The button now re-applies the selected package before redirecting.
+
+## 2026-12-31 — Stray "0" on the sold-out product
+
+- **`number && condition` renders `0` in JSX** when the number is 0. Make render flags booleans.

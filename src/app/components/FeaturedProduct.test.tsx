@@ -5,6 +5,7 @@ import FeaturedProduct from "./FeaturedProduct";
 
 const addToCart = vi.fn();
 const addCartNote = vi.fn();
+const stock = vi.hoisted(() => ({ quantityAvailable: 50, availableForSale: true }));
 
 vi.mock("@/hooks/useProductContext", () => ({
     useProductContext: () => ({
@@ -16,8 +17,8 @@ vi.mock("@/hooks/useProductContext", () => ({
             { id: "1-bottle", name: "Starter", bottles: 1, price: 58.65 },
             { id: "3-bottle", name: "Most Popular", bottles: 3, price: 175.95 },
         ],
-        availableForSale: true,
-        quantityAvailable: 50,
+        availableForSale: stock.availableForSale,
+        quantityAvailable: stock.quantityAvailable,
         isPreOrder: false,
         releaseDate: null,
     }),
@@ -40,6 +41,23 @@ function pendingAddToCart() {
     addToCart.mockReturnValueOnce(promise);
     return resolve;
 }
+
+describe("FeaturedProduct stock message", () => {
+    it("links to the product page instead of saying sold out", () => {
+        stock.availableForSale = false;
+        render(<FeaturedProduct />);
+        expect(screen.getByRole("link", { name: "Shop Now" })).toHaveAttribute("href", "/product");
+        expect(screen.queryByText(/sold out/i)).not.toBeInTheDocument();
+        stock.availableForSale = true;
+    });
+
+    it("renders no stray 0 when stock is zero", () => {
+        stock.quantityAvailable = 0;
+        render(<FeaturedProduct />);
+        expect(screen.queryByText("0")).not.toBeInTheDocument();
+        stock.quantityAvailable = 50;
+    });
+});
 
 describe("FeaturedProduct quantity select", () => {
     it("disables the quantity select while a cart update is in flight, preventing a second overlapping addToCart call", async () => {
