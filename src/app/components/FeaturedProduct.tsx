@@ -15,6 +15,7 @@ import {
 } from "@/app/components/ui/select";
 import {useState} from "react";
 import Spinner from "./Spinner";
+import Link from "next/link";
 import bottleImage from "@/imports/SanaLymph_Bottle.jpg";
 import shopApp from '@/imports/Shop App.svg'
 
@@ -22,7 +23,6 @@ export default function FeaturedProduct() {
     const [redirecting, setRedirecting] = useState<boolean>(false);
     const {
         productTitle,
-        unitPrice,
         productId,
         packages,
         availableForSale,
@@ -34,14 +34,8 @@ export default function FeaturedProduct() {
     const productQuantity = cart?.lines.nodes[0]?.quantity ?? 1;
     const [isCalculating, setIsCalculating] = useState<boolean>(false);
 
-    const rawPrice = cart
-        ? Number(cart.cost.totalAmount.amount)
-        : (unitPrice || 0) * productQuantity;
-    const displayPrice = isNaN(rawPrice)
-        ? null
-        : rawPrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const isSoldOut = !availableForSale;
-    const lowQuantity = quantityAvailable && (quantityAvailable <= 10 && quantityAvailable >= 0);
+    const lowQuantity = !!quantityAvailable && quantityAvailable > 0 && quantityAvailable <= 10;
 
     async function handleQuantityChange(value: string) {
         try {
@@ -111,17 +105,6 @@ export default function FeaturedProduct() {
                         </div>
 
                         {!isSoldOut && <>
-                        <div className="flex items-baseline gap-4">
-                            {isCalculating || displayPrice === null ?
-                                <>
-                                    <span className="text-4xl font-bold text-[#1B5E20]">Calculating price</span>
-                                    <Spinner theme="dark"/>
-                                </> :<>
-                                <span className="text-4xl font-bold text-[#1B5E20]">${displayPrice}</span>
-                                <span className="text-[#6B7D6B]">{productQuantity > 1 ? `${productQuantity} bottles` : 'per bottle'}</span>
-                            </>}
-                        </div>
-
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                             <Select value={!cart? '0' : productQuantity.toString()} onValueChange={handleQuantityChange} disabled={isCalculating}>
                                 <SelectTrigger className="w-full max-w-48">
@@ -154,7 +137,9 @@ export default function FeaturedProduct() {
                             
                         </div>
                         </>}
-                        { isSoldOut && !isPreOrder && <p className="text-sm font-bold text-red-600">This product is currently sold out.</p>}
+                        { isSoldOut && !isPreOrder && <Button asChild size="lg" className="bg-[#4CAF50] hover:bg-[#2E7D32] text-white w-full sm:w-auto px-8 h-12">
+                            <Link href="/product">Shop Now</Link>
+                        </Button> }
                         { (isPreOrder && !isSoldOut) && <p className="text-sm font-bold text-[#2E7D32]">Available for pre-order. Reserve yours today!</p>}
                         { (isPreOrder && !isSoldOut) && releaseDate && !isNaN(releaseDate.getTime()) && <p className="text-sm text-[#2E7D32]">Expected release: {releaseDate.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>}
                         { lowQuantity && <p className="text-sm font-bold text-red-600">Only {quantityAvailable} left. Order Now!.</p> }
